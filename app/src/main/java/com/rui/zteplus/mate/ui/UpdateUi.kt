@@ -225,6 +225,16 @@ fun formatUpdateSize(bytes: Long): String {
     else String.format(Locale.US, "%.0f KB", bytes / 1024.0)
 }
 
+/** 把 Release 正文里的 Markdown 标记（标题井号、加粗、行内代码）去掉，弹窗里显示更干净。 */
+private fun prettyNotes(raw: String): String = raw.lineSequence()
+    .joinToString("\n") { line ->
+        var s = line.trimEnd()
+        while (s.startsWith("#")) s = s.removePrefix("#")
+        s = s.trimStart()
+        s.replace("**", "").replace("`", "")
+    }
+    .trim()
+
 /** 设置页「关于」卡片中的在线更新入口。 */
 @Composable
 fun UpdateAboutRow(onToast: (String) -> Unit) {
@@ -352,7 +362,7 @@ fun UpdateDialog() {
                         .clip(RoundedCornerShape(14.dp)).background(p.inset).padding(12.dp)
                 ) {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        Text(release.notes, fontSize = 12.sp, color = p.soft, lineHeight = 18.sp)
+                        Text(prettyNotes(release.notes), fontSize = 12.sp, color = p.soft, lineHeight = 18.sp)
                     }
                 }
                 Spacer(Modifier.height(14.dp))
