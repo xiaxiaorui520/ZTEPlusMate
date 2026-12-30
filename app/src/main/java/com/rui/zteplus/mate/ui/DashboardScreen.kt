@@ -143,11 +143,11 @@ fun DashboardScreen(onToast: (String) -> Unit, onOpenTraffic: () -> Unit, onOpen
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp, glassHeaderTopPadding(), 16.dp, 108.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp, glassHeaderTopPadding(), 16.dp, 108.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(horizontal = 18.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(horizontal = 2.dp)) {
                     ChipBadge("插件 DNS + 转发 · GitHub 加速", p.violet, p.violetSoft)
                     ChipBadge("${if (s.mode == "core") "核心模式" else "旁路模式"} · ${s.version}", p.soft, p.inset)
                 }

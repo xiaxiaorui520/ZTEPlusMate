@@ -177,7 +177,7 @@ fun TrafficScreen(onToast: (String) -> Unit, topInset: Dp = 0.dp) {
     } else {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp, topInset, 16.dp, 20.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp, topInset, 16.dp, 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {

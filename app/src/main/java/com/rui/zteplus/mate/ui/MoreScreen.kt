@@ -60,7 +60,7 @@ fun MoreScreen(onToast: (String) -> Unit, onOpen: (String) -> Unit, onLogout: ()
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp, glassHeaderTopPadding(), 16.dp, 108.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp, glassHeaderTopPadding(), 16.dp, 108.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
