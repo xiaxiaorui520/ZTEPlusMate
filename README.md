@@ -6,7 +6,7 @@
 
 ## 下载
 
-前往 [Releases](https://github.com/xiaxiaorui520/ZTEPlusMate/releases) 下载最新 APK（当前为 [v1.11.0](https://github.com/xiaxiaorui520/ZTEPlusMate/releases/tag/v1.11.0)）。
+前往 [Releases](https://github.com/xiaxiaorui520/ZTEPlusMate/releases) 下载最新 APK（当前为 [v1.12.0](https://github.com/xiaxiaorui520/ZTEPlusMate/releases/tag/v1.12.0)）。
 
 ## 功能
 
