@@ -54,6 +54,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -105,6 +106,7 @@ class MainActivity : ComponentActivity() {
         window.navigationBarColor = android.graphics.Color.TRANSPARENT
         ZteApi.init(this)
         ThemePrefs.init(this)
+        UpdateCenter.init(this)
         setContent {
             var themeMode by remember { mutableStateOf(ThemePrefs.mode) }
             var accent by remember { mutableStateOf(ThemePrefs.accent) }
@@ -292,8 +294,7 @@ private fun AppRoot(
     }
 
     val p = LocalPalette.current
-    val dock = listOf(
-        DockItem("总览", Icons.Filled.Dashboard),
+    val dock = listOf(        DockItem("总览", Icons.Filled.Dashboard),
         DockItem("联网设备", Icons.Filled.Devices),
         DockItem("DNS/过滤", Icons.Filled.Shield),
         DockItem("插件", Icons.Filled.Apps),
@@ -302,6 +303,11 @@ private fun AppRoot(
 
     val hazeState = remember { HazeState() }
     val showChrome = loggedIn && pluginWeb == null && pluginConfig == null && sub == null
+
+    // 进入主界面后自动检查新版本（6 小时内最多一次）；发布新 Release 即可推送提示
+    LaunchedEffect(loggedIn) {
+        if (loggedIn) UpdateCenter.autoCheck()
+    }
 
     // 整屏底：与参考一致的素净灰紫纵向渐变
     Box(
@@ -385,6 +391,7 @@ private fun AppRoot(
                                     refreshSeconds = refreshSec,
                                     onRefreshChange = { refreshSec = it; ThemePrefs.refreshSeconds = it },
                                     showAbout = true,
+                                    onToast = ::toast,
                                     topInset = subTop
                                 )
                             }
@@ -495,6 +502,9 @@ private fun AppRoot(
                 DockBar(dock, tab, hazeState) { tab = it }
             }
         }
+
+        // 发现新版本时的更新弹窗（全局最上层，登录前后均可展示）
+        UpdateDialog()
     }
 }
 

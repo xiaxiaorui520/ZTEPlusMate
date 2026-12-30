@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 应用专属外部目录 files/updates（getExternalFilesDir("updates")） -->
+    <external-files-path name="updates_ext" path="updates/" />
+    <!-- 外部存储不可用时的内部回退目录 files/updates -->
+    <files-path name="updates_int" path="updates/" />
+</paths>

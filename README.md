@@ -36,6 +36,10 @@
   - 实用工具：DNS 探测、IPv6、自动化
   - 远程访问：SideStore、组网
   - 外观主题：浅色 / 深色 / 纯黑 OLED、7 种主题色、刷新周期
+- **在线更新**
+  - 自动检查 GitHub Releases（进入主界面时，6 小时内最多一次）；发布新版本后打开应用即可收到更新提示
+  - 弹窗展示更新日志、下载进度，一键下载并拉起系统安装器
+  - 下载后校验包名与签名（必须与当前应用一致）才允许安装；设置 → 关于 → 在线更新 可手动检查
 - **视觉与交互**
   - 顶部 / 子页顶栏为可实时模糊滚动内容的透明玻璃栏
   - 底部 Dock 为高透毛玻璃，选中药丸弹性滑动
@@ -74,6 +78,17 @@ cd ZTEPlusMate
 - 仓库自带 Gradle Wrapper（Gradle 8.9），无需单独安装 Gradle；AGP 8.6.1，Kotlin 2.0.21。
 - `settings.gradle.kts` 优先使用腾讯云 / 阿里云 Maven 镜像，再回退到 `google()` / `mavenCentral()`，国内网络可直接构建；海外环境可删掉镜像行。`gradle/wrapper/gradle-wrapper.properties` 的下载地址同理。
 - 当前 Release 构建使用本机 `~/.android/debug.keystore`（`androiddebugkey`）签名，仅方便个人侧载安装；**正式分发请替换为你自己的签名配置，且不要把 keystore 提交进仓库**（`.gitignore` 已忽略 `*.jks` / `*.keystore`）。
+- 在线更新要求新版本 APK 与已安装版本的**签名证书一致**，否则客户端校验会拒绝安装；升级构建环境时请保留同一份 keystore。
+
+## 发布新版本（在线更新）
+
+应用通过 GitHub 的 `releases/latest` 接口检查更新，发布新版本只需三步：
+
+1. 修改 `app/build.gradle.kts`：`versionCode` 加 1，`versionName` 改为新版本号（如 `1.13.0`）
+2. 执行 `./gradlew assembleRelease`（Windows：`gradlew.bat assembleRelease`），得到 `app/build/outputs/apk/release/app-release.apk`
+3. 在 GitHub 仓库创建 Release：Tag 写成 `vX.Y.Z`（与 `versionName` 对应，如 `v1.13.0`），把 APK 作为附件上传并填写更新说明（Release 的正文会显示在应用的更新弹窗里）
+
+发布后，已安装旧版本的用户打开应用就会收到提示（同一版本点「稍后」后 24 小时内不再自动弹窗）。未勾选 Pre-release 的最新 Release 即为推送目标。
 
 ## 工作原理
 
@@ -86,6 +101,7 @@ ZTEPlus 面板是一个独立的 SPA 后台，并不使用 LuCI / ubus。本应�
 ### 数据与安全
 
 - 后台地址、密码、会话 Cookie、CSRF Token 以及外观偏好仅保存在**本机** `SharedPreferences`（`zteplus_mate_prefs`）中，应用不会向任何第三方服务器上传数据。
+- 在线更新仅访问 GitHub 公开接口（`api.github.com` 与 Release 下载链接）；下载的 APK 保存在应用专属目录，校验通过后通过 `FileProvider` 交给系统安装器。
 - 密码与 Cookie 在本地为明文存储（未加密）；请勿在共用设备上勾选「记住登录」。
 - 应用与路由器之间为局域网 HTTP 明文通信（`usesCleartextTraffic="true"`），请仅在可信局域网内使用，不要把面板直接暴露到公网。
 - 源码中不包含任何真实设备地址、账号或密码；发布前已清理测试环境信息。
@@ -103,9 +119,11 @@ ZTEPlus 面板是一个独立的 SPA 后台，并不使用 LuCI / ubus。本应�
 │       │   ├── ZteApi.kt             # ZTEPlus HTTP API 客户端与 Cookie/CSRF 管理
 │       │   ├── Models.kt             # 数据模型
 │       │   ├── LanScanner.kt         # 局域网 ZTEPlus 路由器扫描
+│       │   ├── Updater.kt            # 在线更新：检查 GitHub Release、下载、校验签名、安装
 │       │   └── ui/
 │       │       ├── Theme.kt          # 调色板、主题模式与偏好
 │       │       ├── Components.kt     # 顶栏、毛玻璃卡片、图表等通用组件
+│       │       ├── UpdateUi.kt       # 更新状态管理、设置页入口与更新弹窗
 │       │       ├── LoginScreen.kt    # 登录页（含一键扫描）
 │       │       ├── DashboardScreen.kt
 │       │       ├── DevicesScreen.kt

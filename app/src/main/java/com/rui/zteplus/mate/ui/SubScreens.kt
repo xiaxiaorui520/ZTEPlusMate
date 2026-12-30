@@ -400,6 +400,7 @@ fun ThemeSubScreen(
     refreshSeconds: Int = 5,
     onRefreshChange: ((Int) -> Unit)? = null,
     showAbout: Boolean = false,
+    onToast: (String) -> Unit = {},
     topInset: Dp = 0.dp
 ) {
     val p = LocalPalette.current
@@ -485,6 +486,8 @@ fun ThemeSubScreen(
                         AboutRow("应用版本", com.rui.zteplus.mate.BuildConfig.VERSION_NAME)
                         AboutRow("作者", "Word麻鸭")
                         AboutRow("适配后台", "ZTEPlus 2.4.0 · /api/v1")
+                        AboutDivider()
+                        UpdateAboutRow(onToast = onToast)
                     }
                 }
             }
@@ -499,4 +502,10 @@ private fun AboutRow(label: String, value: String) {
         Text(label, fontSize = 12.sp, color = p.muted, modifier = Modifier.weight(1f))
         Text(value, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = p.text)
     }
+}
+
+@Composable
+private fun AboutDivider() {
+    val p = LocalPalette.current
+    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp).height(1.dp).background(p.border.copy(alpha = 0.7f)))
 }
