@@ -1,0 +1,33 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+
+# Local configuration (SDK path etc.)
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing material & secrets -- never commit these
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pem
+.env
+
+# Build outputs & logs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.log
