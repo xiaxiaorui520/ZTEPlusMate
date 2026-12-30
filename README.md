@@ -4,6 +4,10 @@
 
 > 本项目为个人兴趣作品，非官方客户端，与中兴通讯（ZTE）及 ZTEPlus 插件开发者无任何隶属或背书关系。
 
+## 下载
+
+前往 [Releases](https://github.com/xiaxiaorui520/ZTEPlusMate/releases) 下载最新 APK（当前为 [v1.11.0](https://github.com/xiaxiaorui520/ZTEPlusMate/releases/tag/v1.11.0)）。
+
 ## 功能
 
 - **登录**
