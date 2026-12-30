@@ -34,6 +34,9 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+            // v1 + v2 同时签名：Android 7.x 读取安装包签名做升级校验时只认 v1
+            enableV1Signing = true
+            enableV2Signing = true
         }
     }
     buildTypes {
