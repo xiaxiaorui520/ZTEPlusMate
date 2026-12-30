@@ -308,6 +308,15 @@ private fun AppRoot(
     LaunchedEffect(loggedIn) {
         if (loggedIn) UpdateCenter.autoCheck()
     }
+    // 从后台切回应用时也检查一次（同样受 6 小时间隔限制），长时间挂着也能收到更新提示
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner, loggedIn) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME && loggedIn) UpdateCenter.autoCheck()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     // 整屏底：与参考一致的素净灰紫纵向渐变
     Box(
